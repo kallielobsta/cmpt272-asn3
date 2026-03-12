@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        #message { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">TypeScript Recipe Builder</h1>
+        <div id="message" class="alert" role="alert"></div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">Create Recipe</div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Recipe Name</label>
+                            <input type="text" id="recipe-name" class="form-control" placeholder="E.g., Healthy Bowl">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Type</label>
+                            <select id="recipe-type" class="form-select">
+                                <option value="standard">Standard</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="high-protein">High Protein</option>
+                            </select>
+                        </div>
+                        <button id="create-recipe-btn" class="btn btn-primary">Create New</button>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">Add Ingredients</div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Ingredient</label>
+                            <select id="pantry-select" class="form-select"></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Amount (grams)</label>
+                            <input type="number" id="amount-input" class="form-control" value="100" min="1">
+                        </div>
+                        <button id="add-ingredient-btn" class="btn btn-success">Add to Recipe</button>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">Saved Recipes</div>
+                    <div class="card-body" id="loaded-recipes">
+                        Loading...
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        Current Recipe
+                        <button id="save-recipe-btn" class="btn btn-sm btn-outline-primary">Save Recipe</button>
+                    </div>
+                    <div class="card-body">
+                        <h5>Ingredients</h5>
+                        <ul id="recipe-items" class="list-group mb-4">
+                            <li class="list-group-item text-muted">No ingredients added yet.</li>
+                        </ul>
+                        
+                        <h5>Nutrition Totals</h5>
+                        <div id="totals" class="p-3 bg-light rounded">
+                            <p><strong>Calories:</strong> 0 kcal</p>
+                            <p><strong>Protein:</strong> 0 g</p>
+                            <p><strong>Carbs:</strong> 0 g</p>
+                            <p><strong>Fat:</strong> 0 g</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="dist/main.js"></script>
+</body>
+</html>

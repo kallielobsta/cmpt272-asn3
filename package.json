@@ -1,0 +1,12 @@
+{
+  "name": "recipe-builder",
+  "version": "1.0.0",
+  "description": "TypeScript Recipe Builder for CMPT272 Asn3",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
